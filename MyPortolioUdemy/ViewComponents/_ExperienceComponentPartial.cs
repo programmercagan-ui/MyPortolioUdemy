@@ -1,12 +1,16 @@
 ﻿using Microsoft.AspNetCore.Mvc;
+using MyPortolioUdemy.DAL.Context;
 
 namespace MyPortolioUdemy.ViewComponents
 {
     public class _ExperienceComponentPartial : ViewComponent
     {
+       
+        MyPortfolioContext context = new MyPortfolioContext();
         public IViewComponentResult Invoke()
         {
-            return View();
+            var values = context.experiences.ToList();
+            return View(values);
         }
     }
 }
